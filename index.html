@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Weather Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ebd5 0%, #9ecee6 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.5s ease;
+        }
+        /* Dynamic CSS Horizon Theme Classes */
+        body.theme-clear { background: linear-gradient(135deg, #ffbc00 0%, #ff851b 100%); }
+        body.theme-clouds { background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%); }
+        body.theme-rain { background: linear-gradient(135deg, #616161 0%, #9bc5c3 100%); }
+        body.theme-snow { background: linear-gradient(135deg, #e6eae9 0%, #a8c0ff 100%); }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center text-center mb-4">
+            <h1 class="fw-bold text-dark">Horizon Weather Dashboard</h1>
+            <p class="text-secondary fw-semibold">Live Meteorological Metrics Pipeline</p>
+        </div>
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <form id="searchForm" class="d-flex gap-2">
+                    <input type="text" id="cityInput" class="form-control form-control-lg shadow-sm" placeholder="Enter city name... (e.g. New York, London)" required>
+                    <button type="submit" class="btn btn-primary btn-lg shadow-sm fw-bold px-4">Search</button>
+                </form>
+                <div id="errorBox" class="alert alert-danger mt-3 shadow-sm" style="display:none;" role="alert">
+                    City payload not found in mock telemetry directory. Please try another query.
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-4" id="spinner" style="display:none;">
+            <div class="col-auto text-center">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 text-dark fw-bold">Synchronizing telemetry data...</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div id="weatherResultCard" class="card weather-card shadow p-4 text-center d-none">
+                    <h2 id="cityName" class="fw-bold mb-0">City Name</h2>
+                    <p id="weatherCondition" class="text-uppercase small fw-bold text-secondary mb-3">Condition</p>
+                    <div class="display-1 fw-bold text-dark my-3"><span id="temperature">--</span>°C</div>
+                    <div class="row mt-4 pt-3 border-top text-secondary">
+                        <div class="col-6 border-end">
+                            <small class="d-block fw-bold text-muted">HUMIDITY</small>
+                            <span id="humidity" class="fs-4 fw-bold text-dark">--</span>%
+                        </div>
+                        <div class="col-6">
+                            <small class="d-block fw-bold text-muted">WIND SPEED</small>
+                            <span id="windSpeed" class="fs-4 fw-bold text-dark">--</span> m/s
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
